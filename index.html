@@ -163,6 +163,11 @@ const KATEGORI = [
     id: "ps2",
     nama: "Game PS2 .iso",
     gambar: "https://cdn.dribbble.com/userupload/44104349/file/original-09a76f2e124ff75472239c1f4435d1dd.png",
+  },
+  {
+    id: "others",
+    nama: "File Lainnya",
+    gambar: "https://cdn.phototourl.com/anon/2026-11-29-cde4caff-946f-42c4-821e-fa97c2a4ddec.jpg",
   }
 ];
 
@@ -193,6 +198,22 @@ const FILE = [
     ukuran: "2.02 GB",
     link: "https://sfl.gl/Kmzf1W",
     gambar: "https://assets-prd.ignimgs.com/2022/05/17/downhill-domination-button-1652747391683.jpg?crop=1%3A1%2Csmart&format=jpg&auto=webp&quality=80",
+  },
+  {
+    kategori: "others",
+    judul: "BIOS PS2",
+    tipe: "ZIP",
+    ukuran: "9.7 MB",
+    link: "https://sfl.gl/wNAXtH",
+    gambar: "https://cdn.phototourl.com/anon/2026-11-28-4dfe9364-470e-412a-b211-1e468ca9c289.jpg",
+  },
+  {
+    kategori: "others",
+    judul: "Zarchiver PRO",
+    tipe: "APK",
+    ukuran: "4.49 MB",
+    link: "https://sfl.gl/B97vaB",
+    gambar: "https://gamedva.com/wp-content/uploads/2022/04/ZArchiver-Pro.jpg",
   }
 ];
 
@@ -242,7 +263,10 @@ function go(id){
 document.addEventListener("click",e=>{
   const a=e.target.closest('a[href^="#"]');
   if(!a)return;
-  e.preventDefault();go(a.getAttribute("href").slice(1));
+  e.preventDefault();
+  // logo di beranda: cukup scroll ke atas, jangan render ulang (terlihat seperti reload)
+  if(a.classList.contains("brand")&&!cats.some(c=>c.id===cur)){window.scrollTo({top:0,behavior:"smooth"});return}
+  go(a.getAttribute("href").slice(1));
 });
 const sync=()=>{q.value="";cur=location.hash.slice(1);render(true);window.scrollTo(0,0)};
 window.addEventListener("hashchange",sync);
