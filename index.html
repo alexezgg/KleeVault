@@ -8,7 +8,7 @@
 <title>KleeVault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* ===== Material You (Material 3) — palet tonal ala Pixel ===== */
 :root{
@@ -18,8 +18,8 @@
   --sec-c:#D7E3F8;--on-sec-c:#101C2B;--ter-c:#F2DAFF;--on-ter-c:#251431;
   --chip:rgba(248,249,255,.86);--scrim:rgba(0,0,0,.32);
   --ease:cubic-bezier(.2,0,0,1);
-  --display:"Google Sans Flex","Google Sans","Product Sans","Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --text:"Google Sans Text","Google Sans","Product Sans","Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --text:"Google Sans","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root{
   --bg:#101418;--c-low:#181C20;--c:#1D2024;--c-high:#272A2F;--c-top:#32353A;
@@ -33,6 +33,7 @@ html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 [hidden]{display:none!important}
 a,button,input{touch-action:manipulation}
 button{-webkit-user-select:none;user-select:none}
+button,input,textarea,select{font-family:inherit}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.55 var(--text);display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -45,9 +46,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
 .bar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
 #lead{flex:none;display:flex;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
-.logo{height:28px;width:auto;display:block}
-.name{font:500 20px/1 var(--display)}
+.brand{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 10px;border-radius:999px;background:var(--primary);color:var(--on-primary);text-decoration:none}
+.logo{height:18px;width:auto;display:block;filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){.brand{background:var(--primary-c);color:var(--on-primary-c)}}
+.name{font:500 16px/1 var(--display)}
 .search{flex:1;min-width:0;display:flex;justify-content:flex-end}
 .sbox{position:relative;width:100%;max-width:340px}
 .sbox svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
@@ -62,6 +64,12 @@ header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-i
 /* konten */
 main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:28px 20px 56px;overflow-x:hidden}
 h1{font:400 32px/1.2 var(--display);margin:0}
+.head .boxed{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:18px;row-gap:8px;align-items:center;padding:20px 28px 20px 20px;border-radius:32px;color:var(--on-primary-c);background:radial-gradient(circle 90px at 96% -12%,var(--sec-c) 0 99%,transparent 100%),radial-gradient(circle 56px at 82% 118%,var(--ter-c) 0 99%,transparent 100%),var(--primary-c)}
+.head .boxed::before{content:"";grid-column:1;grid-row:1/3;width:60px;height:60px;border-radius:22px;background:var(--primary)}
+.head .boxed::after{content:"";grid-column:1;grid-row:1/3;justify-self:center;align-self:center;width:30px;height:30px;background:var(--on-primary);-webkit-mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z'/></svg>") center/contain no-repeat}
+.head .boxed h1{grid-column:2;grid-row:1;align-self:end;font-weight:500;font-size:30px;letter-spacing:-.01em}
+.head .boxed .m{grid-column:2;grid-row:2;align-self:start;justify-self:start;margin:0;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--on-primary-c);background:rgba(255,255,255,.55)}
+@media(prefers-color-scheme:dark){.head .boxed .m{background:rgba(255,255,255,.12)}}
 .m{color:var(--mute);font-size:13px}
 .head{display:flex;align-items:center;gap:16px;margin-bottom:24px}
 .head .m{margin:4px 0 0;font-size:14px}
@@ -116,6 +124,15 @@ footer>div>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;w
  
 /* dialog konfirmasi (Material dialog / bottom sheet) */
 .ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--scrim);overscroll-behavior:contain;touch-action:none;animation:ovIn .2s ease}
+/* tombol gulir ke bawah */
+.dn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:84px;z-index:6;width:52px;height:52px;border:0;border-radius:18px;background:var(--primary-c);color:var(--on-primary-c);display:grid;place-items:center;cursor:pointer;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.2),0 4px 12px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(10px) scale(.9);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s .2s,background-color .2s}
+.dn.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+.dn:hover{background:color-mix(in srgb,var(--primary-c),var(--on-primary-c) 8%)}
+.dn:active{transform:scale(.94)}
+.dn svg{animation:dnb 1.6s ease-in-out infinite}
+@keyframes dnb{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.dn svg{animation:none}.dn{transition:none}}
+html.lock .dn{display:none}
 html.lock{overflow:hidden}
 html.lock{overscroll-behavior:none}
 .dlg{width:min(400px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--c-high);border-radius:28px;padding:24px;animation:dlgIn .3s var(--ease)}
@@ -192,6 +209,8 @@ html.lock{overscroll-behavior:none}
   <a class="sb" href="https://youtube.com/@kleegg?si=cPPt-Kx0W0hIiwnl" target="_blank" rel="noopener" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
 </span></div></footer>
  
+<button type="button" class="dn" id="dn" aria-label="Gulir ke bawah" title="Gulir ke bawah"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12l7 7 7-7"/></svg></button>
+ 
 <div class="ov" id="ov" hidden>
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
     <h3 id="dT"></h3>
@@ -226,10 +245,32 @@ const KATEGORI = [
     nama: "GTA V PORT ANDROID",
     gambar: "https://oyster.ignimgs.com/mediawiki/apis.ign.com/grand-theft-auto-5/1/1d/Grand-theft-auto-v-banner.png",
   },
-  
+  {
+    id: "sf2pe",
+    nama: "Shadow Fight 2 Project Eclipse",
+    gambar: "https://cdn.phototourl.com/anon/2026-12-08-7301d5ae-cae5-4548-b2cd-2bdc2def7b68.jpg",
+  },
 ];
  
 const FILE = [
+  {
+    kategori: "sf2pe",
+    judul: "SF2 Project Eclipse (Android)",
+    tipe: "APK",
+    ukuran: "700 MB",
+    link: "https://sfl.gl/pF5yRrET",
+    gambar: "https://cdn.phototourl.com/anon/2026-12-08-7301d5ae-cae5-4548-b2cd-2bdc2def7b68.jpg",
+    baru: false,
+  },
+  {
+    kategori: "sf2pe",
+    judul: "SF2 Project Eclipse (Windows)",
+    tipe: "ZIP",
+    ukuran: "2.4 GB",
+    link: "https://sfl.gl/WYNJh",
+    gambar: "https://cdn.phototourl.com/anon/2026-12-08-7301d5ae-cae5-4548-b2cd-2bdc2def7b68.jpg",
+    baru: false,
+  },
   {
     kategori: "gtav",
     judul: "GTA V Port FUZZY (APK)",
@@ -281,7 +322,7 @@ const BACK=`<a class="back" href="#semua"><svg width="16" height="16" viewBox="0
 const CHEV=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
 const row=i=>`<article class="row"><div class="fthumb">${pic(i.img,i.t)}${i.nw?'<span class="badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>BARU</span>':""}</div><div class="txt"><h2 class="t">${esc(i.t)}</h2><div class="m">${esc(catName(i.c))}</div></div><div class="spec">${i.ukuran?`<span class="sz">${esc(i.ukuran)}</span>`:""}${i.tipe?`<span class="tp">${esc(i.tipe)}</span>`:""}</div><button type="button" class="dl" data-i="${items.indexOf(i)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 20h14"/></svg>Unduh</button></article>`;
 const files=l=>l.length?`<div class="list">${l.map(row).join("")}</div>`:`<div class="empty">Tidak ada file yang cocok. Coba kata kunci lain.</div>`;
-const head=(h,sub,th)=>`<div class="head">${th!==undefined?`<div class="cthumb">${th}</div>`:""}<div><h1>${esc(h)}</h1><p class="m">${sub}</p></div></div>`;
+const head=(h,sub,th,hc)=>`<div class="head">${th!==undefined?`<div class="cthumb">${th}</div>`:""}<div${hc?` class="${hc}"`:""}><h1>${esc(h)}</h1><p class="m">${sub}</p></div></div>`;
 let cur=location.hash.slice(1);
 function render(anim){
   const cat=cats.find(c=>c.id===cur),k=q.value.trim().toLowerCase(),cls=anim?' class="enter"':"";
@@ -294,7 +335,7 @@ function render(anim){
     lead.innerHTML=BRAND;q.placeholder="Cari file...";document.title="KleeVault";
     if(k){const r=hit(items);view.innerHTML=`<div>${head("Hasil pencarian",r.length+" file")}${files(r)}</div>`;return}
     if(!cats.length){view.innerHTML=`<div${cls}><div class="empty">Belum ada kategori.</div></div>`;return}
-    view.innerHTML=`<div${cls}>${head("Pilih kategori",items.length+" file di "+cats.length+" kategori")}<div class="tiles">`+cats.map(c=>`<a class="tile" href="#${c.id}"><div class="pic">${pic(c.img,c.name)}<span class="cnt">${items.filter(i=>i.c===c.id).length} file</span></div><div class="cap"><span class="tn">${esc(c.name)}</span><span class="tc">${CHEV}</span></div></a>`).join("")+`</div></div>`;
+    view.innerHTML=`<div${cls}>${head("Pilih kategori",items.length+" file di "+cats.length+" kategori",undefined,"boxed")}<div class="tiles">`+cats.map(c=>`<a class="tile" href="#${c.id}"><div class="pic">${pic(c.img,c.name)}<span class="cnt">${items.filter(i=>i.c===c.id).length} file</span></div><div class="cap"><span class="tn">${esc(c.name)}</span><span class="tc">${CHEV}</span></div></a>`).join("")+`</div></div>`;
   }
 }
 function go(id){
@@ -364,8 +405,19 @@ document.addEventListener("pointerdown",e=>{
   n.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";
   el.appendChild(n);setTimeout(()=>n.remove(),700);
 },{passive:true});
+/* tombol gulir ke bawah: muncul di dalam kategori jika masih ada file di bawah yang belum terlihat */
+const dn=document.getElementById("dn"),ftr=document.querySelector("footer");
+function chkDn(){
+  const last=cats.some(c=>c.id===cur)&&view.querySelector(".list .row:last-child");
+  const ft=ftr.getBoundingClientRect().top;
+  dn.style.bottom=Math.max(16,innerHeight-ft+12)+"px";
+  dn.classList.toggle("show",!!last&&last.getBoundingClientRect().bottom>ft-4);
+}
+dn.addEventListener("click",()=>{window.scrollBy({top:Math.round(innerHeight*.75),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+addEventListener("scroll",chkDn,{passive:true});addEventListener("resize",chkDn);addEventListener("load",chkDn);
+new MutationObserver(chkDn).observe(view,{childList:true});
 render(false);
-document.getElementById("yr").textContent=new Date().getFullYear();
+document.getElementById("yr").textContent=new Date().getFullYear();chkDn();
 </script>
 </body>
 </html>
