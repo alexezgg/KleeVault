@@ -459,7 +459,8 @@ new MutationObserver(chkDn).observe(view,{childList:true});
 const hdrEl=document.querySelector("header"),htmlEl=document.documentElement;
 let cLock=0;
 function setCompact(on){const y=window.scrollY,h=hdrEl.offsetHeight;htmlEl.classList.toggle("compact",on);hdrEl.style.marginBottom=on?Math.max(0,h-hdrEl.offsetHeight)+"px":"";if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);cLock=performance.now()+350}
-function chkCompact(){if(performance.now()<cLock)return;const on=htmlEl.classList.contains("compact"),y=window.scrollY;if(!on&&y>40)setCompact(true);else if(on&&y<8)setCompact(false)}
+let cT=0;
+function chkCompact(){const w=cLock-performance.now();if(w>0){clearTimeout(cT);cT=setTimeout(chkCompact,w+30);return}const on=htmlEl.classList.contains("compact"),y=window.scrollY;if(!on&&y>40)setCompact(true);else if(on&&y<8)setCompact(false)}
 addEventListener("scroll",chkCompact,{passive:true});
 /* scrollbar overlay: melayang di atas halaman, tidak memakan lebar */
 const osb=document.createElement("div"),th=document.createElement("i");osb.className="osb";osb.appendChild(th);document.body.appendChild(osb);
